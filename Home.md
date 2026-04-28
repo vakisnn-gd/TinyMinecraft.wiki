@@ -2,6 +2,15 @@
 
 **TinyMinecraft** - маленькая Java/OpenGL игра в стиле Minecraft. Это не полноценный клон Minecraft, а учебная voxel-песочница: мир из блоков, генерация чанков, инвентарь, крафт, мобы, деревни, пещеры и сохранение мира.
 
+![Деревня, фермы и мобы в TinyMinecraft](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/village-mobs.png)
+
+## Полезные ссылки
+
+- [FAQ](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/FAQ.md) - частые вопросы по скачиванию и запуску.
+- [CHANGELOG](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/CHANGELOG.md) - история версий.
+- [Известные проблемы](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/KNOWN_ISSUES.md)
+- [План разработки](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/ROADMAP.md)
+
 ## Скачать игру
 
 Главная страница релизов:
