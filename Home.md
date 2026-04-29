@@ -1,15 +1,18 @@
-﻿# TinyMinecraft
+# TinyMinecraft
 
-**TinyMinecraft** - маленькая Java/OpenGL игра в стиле Minecraft. Это не полноценный клон Minecraft, а учебная voxel-песочница: мир из блоков, генерация чанков, инвентарь, крафт, мобы, деревни, пещеры и сохранение мира.
+**TinyMinecraft** - маленькая Java/OpenGL voxel-песочница в стиле Minecraft: блочный мир, биомы, пещеры, шахты, деревни, мобы, инвентарь, крафт, сундуки, печки и команды для исследования мира.
 
-![Деревня, фермы и мобы в TinyMinecraft](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/village-mobs.png)
+## Скриншоты
 
-## Полезные ссылки
+![Деревня, фермы и мобы](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/village-mobs.png)
 
-- [FAQ](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/FAQ.md) - частые вопросы по скачиванию и запуску.
-- [CHANGELOG](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/CHANGELOG.md) - история версий.
-- [Известные проблемы](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/KNOWN_ISSUES.md)
-- [План разработки](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/ROADMAP.md)
+| Шахта | Пещеры |
+| --- | --- |
+| ![Шахта с факелами](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/mineshaft-torch.png) | ![Пещерные тоннели](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/cave-tunnels.png) |
+
+| Побережье | Лес | Глубокая пещера |
+| --- | --- | --- |
+| ![Побережье и вода](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/coast-water.png) | ![Лес и снег](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/forest-snow.png) | ![Глубокая пещера](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/deep-cave.png) |
 
 ## Скачать игру
 
@@ -17,12 +20,12 @@
 
 [https://github.com/vakisnn-gd/TinyMinecraft/releases](https://github.com/vakisnn-gd/TinyMinecraft/releases)
 
-Для обычной игры скачивайте последнюю версию:
+Для обычной игры скачивайте:
 
-- **TinyMinecraft v0.1** - текущая основная версия
-- файл для скачивания: `TinyMinecraft-v0.1-windows.zip`
+- **TinyMinecraft v0.1**
+- файл: `TinyMinecraft-v0.1-windows.zip`
 
-Старые версии `v0.0.0` - `v0.0.8` оставлены как архив истории разработки. Они помечены как **Pre-release**.
+Старые версии `v0.0.0` - `v0.0.8` оставлены как архив истории разработки и помечены как **Pre-release**.
 
 ## Как запустить на Windows
 
@@ -31,7 +34,13 @@
 3. Распакуйте ZIP в любую папку.
 4. Запустите файл `run-game.bat`.
 
-Если игра не запускается, проверьте, что Java установлена и доступна из командной строки.
+## Полезные ссылки
+
+- [FAQ](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/FAQ.md)
+- [CHANGELOG](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/CHANGELOG.md)
+- [Известные проблемы](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/KNOWN_ISSUES.md)
+- [План разработки](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/ROADMAP.md)
+- [MIT License](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/LICENSE)
 
 ## Что есть в игре
 
@@ -44,8 +53,7 @@
 - Сундуки, печки и верстаки
 - Мобы и базовый бой
 - Здоровье и голод
-- Сохранение мира
-- Команды для поиска структур
+- Команды для поиска, телепортации и debug-информации
 
 ## Управление
 
@@ -57,28 +65,32 @@
 - Правая кнопка мыши - поставить блок / взаимодействовать
 - `E` - инвентарь
 - `Esc` - меню паузы
+- `F1` - скрыть/показать интерфейс
+- `F3` - debug overlay
+- `F4` - переключение режима
+- `F5` - вид от третьего лица
 
-Полезные команды:
+## Команды
 
 ```text
-/locate structure village
-/locate structure mineshaft
-/place structure list
+/tp <x> <y> <z>
+/time set <day|night>
+/gamemode <creative|survival|spectator>
+/clear
+/say <сообщение>
+/give <id> <количество>
+/spawnzombie
+/seed
+/locate biome <название>
+/locate structure <village|mineshaft>
+/place structure <name|list> [rotation]
+/whereami
+/probe <x> <z>
+/terrain <x> <z>
+/heighttest
+/blockinfo
 ```
 
-## Сохранения миров
+## Лицензия
 
-Миры создаются локально на компьютере игрока в папке `saves/` рядом с игрой.
-
-В релизы на GitHub личные сохранения разработчика не добавлялись. Каждый игрок создаёт свои собственные миры.
-
-## Версии
-
-- `v0.1` - текущая версия, лучше всего подходит для игры.
-- `v0.0.0` - `v0.0.8` - старые архивные версии, сохранённые для истории.
-
-Если вы просто хотите поиграть, скачивайте `v0.1`.
-
-## Статус проекта
-
-TinyMinecraft - прототип и учебный проект. Некоторые системы могут быть сырыми, неполными или работать нестабильно. Главная цель проекта - экспериментировать с генерацией мира, рендерингом, инвентарём и игровыми механиками.
+Проект распространяется по MIT License. Код можно использовать, менять, копировать и распространять при сохранении текста лицензии.
