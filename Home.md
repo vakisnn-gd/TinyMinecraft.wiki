@@ -1,59 +1,120 @@
-# TinyMinecraft
+﻿# TinyMinecraft / TinyCraft
 
-**TinyMinecraft** - маленькая Java/OpenGL voxel-песочница в стиле Minecraft: блочный мир, биомы, пещеры, шахты, деревни, мобы, инвентарь, крафт, сундуки, печки и команды для исследования мира.
+**TinyCraft** - маленькая Java/LWJGL voxel-песочница в стиле Minecraft: блочный мир, биомы, горы, пещеры, шахты, деревни, мобы, инвентарь, крафт, сундуки, печки, жидкости, команды и экспериментальный LAN-мультиплеер.
 
-## Скриншоты
+Актуальная документация Wiki описывает **v0.2 Snapshot 7**.
 
-![Деревня, фермы и мобы](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/village-mobs.png)
+## Скриншоты Snapshot 7
 
-| Шахта | Пещеры |
-| --- | --- |
-| ![Шахта с факелами](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/mineshaft-torch.png) | ![Пещерные тоннели](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/cave-tunnels.png) |
+![LAN multiplayer player model](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/snapshot7-lan-player.png)
 
-| Побережье | Лес | Глубокая пещера |
-| --- | --- | --- |
-| ![Побережье и вода](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/coast-water.png) | ![Лес и снег](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/forest-snow.png) | ![Глубокая пещера](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/deep-cave.png) |
+![Coast and ocean](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/snapshot7-coast.png)
 
-## Скачать игру
+![Village in forest](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/snapshot7-village.png)
+
+![Mountain biome](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/snapshot7-mountains.png)
+
+![Village house interior](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/snapshot7-interior.png)
+
+## Скачать Игру
 
 Главная страница релизов:
 
 [https://github.com/vakisnn-gd/TinyMinecraft/releases](https://github.com/vakisnn-gd/TinyMinecraft/releases)
 
-Для обычной игры скачивайте:
+Для актуального Snapshot используйте:
 
-- **TinyMinecraft v0.1**
-- файл: `TinyMinecraft-v0.1-windows.zip`
+- **v0.2 Snapshot 7**
+- tag: `v0.2-snapshot7`
 
-Старые версии `v0.0.0` - `v0.0.8` оставлены как архив истории разработки и помечены как **Pre-release**.
+Если у релиза есть готовый `.zip`, скачивайте его. `Source code` - это архив исходников от GitHub, он больше подходит для разработки.
 
-## Как запустить на Windows
+## Как Запустить На Windows
 
-1. Установите **Java 17 или новее**.
-2. Скачайте `TinyMinecraft-v0.1-windows.zip` из Releases.
-3. Распакуйте ZIP в любую папку.
-4. Запустите файл `run-game.bat`.
+Требуется Java 8 или новее.
 
-## Полезные ссылки
+Из исходников:
 
-- [FAQ](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/FAQ.md)
-- [CHANGELOG](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/CHANGELOG.md)
-- [Известные проблемы](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/KNOWN_ISSUES.md)
-- [План разработки](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/ROADMAP.md)
-- [MIT License](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/LICENSE)
+```powershell
+javac -encoding UTF-8 --release 8 -cp "lib/*" -d out *.java
+java -cp "out;lib/*" TinyCraft
+```
 
-## Что есть в игре
+Если в папке есть запускной файл:
 
-- Блочный voxel-мир
-- Генерация чанков
-- Пещеры, руды, вода, биомы
-- Деревни и простые структуры
-- Инвентарь и хотбар
-- Крафт
-- Сундуки, печки и верстаки
-- Мобы и базовый бой
-- Здоровье и голод
-- Команды для поиска, телепортации и debug-информации
+```powershell
+.\run-game.bat
+```
+
+Предупреждения Java о том, что `source/target 8` устареют в будущем, не являются ошибкой сборки.
+
+## LAN-Мультиплеер Snapshot 7
+
+Snapshot 7 добавляет MVP мультиплеера без внешних аккаунтов. Это прямое TCP-подключение по Direct IP/LAN.
+
+Что работает:
+
+- Хостинг мира на порту `25566`.
+- Подключение клиента к `127.0.0.1` на одном ПК.
+- Подключение по локальной сети через IP хоста.
+- Синхронизация чанков.
+- Чат, включая русский текст.
+- Ломание и установка блоков.
+- Модели удаленных игроков.
+- Базовый PvP.
+
+Ограничения:
+
+- Нет dedicated server.
+- Нет публичного списка серверов.
+- Нет внешних аккаунтов.
+- Нет anti-cheat.
+- Нет синхронизации сундуков и сложных контейнеров.
+- Никнеймы над игроками временно отключены.
+
+## Тест На Одном ПК
+
+### Хост
+
+```powershell
+cd "C:\Users\Римидалв\Desktop\MinecraftTest"
+java -cp "out;lib/*" TinyCraft
+```
+
+В игре создайте или загрузите мир, откройте меню паузы, зайдите в "Мультиплеер" и нажмите "Открыть мир". Должен появиться статус `Hosting on port 25566`.
+
+### Клиент
+
+Для клиента нужен отдельный `profile.properties`, иначе хост отклонит подключение как `Duplicate player uuid`.
+
+```powershell
+cd "C:\Users\Римидалв\Desktop\MinecraftTest"
+$clientDir="$env:TEMP\TinyCraftClientProfile"
+New-Item -ItemType Directory -Force -Path $clientDir, "$clientDir\lib" | Out-Null
+Set-Content -Encoding ASCII -Path "$clientDir\profile.properties" -Value @(
+  "uuid=$([guid]::NewGuid())",
+  "name=ClientTest"
+)
+Set-Location $clientDir
+java -cp "C:\Users\Римидалв\Desktop\MinecraftTest\out;C:\Users\Римидалв\Desktop\MinecraftTest\lib/*" TinyCraft
+```
+
+В меню "Мультиплеер" введите:
+
+- IP: `127.0.0.1`
+- Port: `25566`
+- Nick: `ClientTest`
+
+## Что Есть В Игре
+
+- Блочный voxel-мир.
+- Генерация чанков.
+- Биомы, горы, пляжи, океаны, реки, пещеры и руды.
+- Деревни, дома, фермы и шахты.
+- Инвентарь, хотбар, крафт, сундуки, печки и верстаки.
+- Выживание, творческий режим и режим наблюдателя.
+- Мобы, дроп, яйца спавна и базовый бой.
+- Чат, команды и debug overlay.
 
 ## Управление
 
@@ -63,6 +124,7 @@
 - `Ctrl` - бег
 - Левая кнопка мыши - ломать / атаковать
 - Правая кнопка мыши - поставить блок / взаимодействовать
+- `T` - чат
 - `E` - инвентарь
 - `Esc` - меню паузы
 - `F1` - скрыть/показать интерфейс
@@ -81,15 +143,26 @@
 /give <id> <количество>
 /spawnzombie
 /seed
+/locate village
+/locate mineshaft
 /locate biome <название>
-/locate structure <village|mineshaft>
-/place structure <name|list> [rotation]
+/place structure list
+/place structure <name> [rotation]
 /whereami
 /probe <x> <z>
 /terrain <x> <z>
 /heighttest
 /blockinfo
 ```
+
+## Полезные Ссылки
+
+- [README](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/README.md)
+- [FAQ](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/FAQ.md)
+- [CHANGELOG](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/CHANGELOG.md)
+- [Известные проблемы](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/KNOWN_ISSUES.md)
+- [План разработки](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/ROADMAP.md)
+- [MIT License](https://github.com/vakisnn-gd/TinyMinecraft/blob/main/LICENSE)
 
 ## Лицензия
 
