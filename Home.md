@@ -1,4 +1,4 @@
-﻿# TinyMinecraft / TinyCraft
+﻿# TinyCraft
 
 **TinyCraft** - маленькая Java/LWJGL voxel-песочница в стиле Minecraft: блочный мир, биомы, горы, пещеры, шахты, деревни, мобы, инвентарь, крафт, сундуки, печки, жидкости, команды и экспериментальный LAN-мультиплеер.
 
@@ -14,7 +14,7 @@
 
 ![Mountain biome](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/snapshot7-mountains.png)
 
-![Village house interior](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/snapshot7-interior.png)
+![Mineshaft interior](https://raw.githubusercontent.com/vakisnn-gd/TinyMinecraft/main/docs/screenshots/snapshot7-mineshaft.png)
 
 ## Скачать Игру
 
@@ -77,7 +77,7 @@ Snapshot 7 добавляет MVP мультиплеера без внешних
 ### Хост
 
 ```powershell
-cd "C:\Users\Римидалв\Desktop\MinecraftTest"
+cd "C:\Path\To\TinyCraft"
 java -cp "out;lib/*" TinyCraft
 ```
 
@@ -88,7 +88,7 @@ java -cp "out;lib/*" TinyCraft
 Для клиента нужен отдельный `profile.properties`, иначе хост отклонит подключение как `Duplicate player uuid`.
 
 ```powershell
-cd "C:\Users\Римидалв\Desktop\MinecraftTest"
+cd "C:\Path\To\TinyCraft"
 $clientDir="$env:TEMP\TinyCraftClientProfile"
 New-Item -ItemType Directory -Force -Path $clientDir, "$clientDir\lib" | Out-Null
 Set-Content -Encoding ASCII -Path "$clientDir\profile.properties" -Value @(
@@ -96,7 +96,7 @@ Set-Content -Encoding ASCII -Path "$clientDir\profile.properties" -Value @(
   "name=ClientTest"
 )
 Set-Location $clientDir
-java -cp "C:\Users\Римидалв\Desktop\MinecraftTest\out;C:\Users\Римидалв\Desktop\MinecraftTest\lib/*" TinyCraft
+java -cp "C:\Path\To\TinyCraft\out;C:\Path\To\TinyCraft\lib/*" TinyCraft
 ```
 
 В меню "Мультиплеер" введите:
